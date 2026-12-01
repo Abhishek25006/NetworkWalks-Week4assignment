@@ -1,7 +1,7 @@
 # NetworkWalks Week 4 Assignment — Mediroza General Hospital Pentest
 
-**Batch:** B082
-**Author:** Abhishek ([@Abhishek25006](https://github.com/Abhishek25006))
+**Batch:** B084H
+**Author:** Abhishek Jain
 **Target:** `https://medirozahospital.com` (training lab)
 **Classification:** Educational / Confidential
 
