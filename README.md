@@ -1,161 +1,78 @@
-# Mediroza Hospital | Penetration Testing Report
+# NetworkWalks Week 4 Assignment — Mediroza General Hospital Pentest
 
-## Web Application Security Assessment
-
-**Project:** Mediroza Hospital Security Assessment  
-**Focus:** Web Reconnaissance, Information Gathering, Hidden PDF Discovery & Password Security Testing  
-**Target:** Mediroza Hospital Web Application  
-**Training:** NetworkWalks Cybersecurity  
-**Assessment Type:** Educational Security Testing
-
----
+**Batch:** B082
+**Author:** Abhishek ([@Abhishek25006](https://github.com/Abhishek25006))
+**Target:** `https://medirozahospital.com` (training lab)
+**Classification:** Educational / Confidential
 
 ## Overview
 
-This repository documents a web security assessment of the Mediroza Hospital website. The assessment involved reconnaissance, website technology identification, login-page examination, hidden PDF discovery, and password security testing on PDF documents using the NetworkWalks Password Cracking Tool.
+This repository documents a guided web application penetration test performed against the Mediroza General Hospital patient portal as part of the NetworkWalks training program. The assessment follows a full attack chain — from reconnaissance through authentication bypass to sensitive data exposure — and this README indexes the supporting evidence screenshots captured during testing.
 
-The project demonstrates practical cybersecurity skills related to web reconnaissance, information gathering, document security, and password recovery.
+## Attack Chain Summary
 
-## Objectives
+1. Reconnaissance revealed hidden directories via `robots.txt` and fingerprinting tools
+2. The patient login page was found vulnerable to username enumeration and SQL injection
+3. SQL injection was used to bypass authentication
+4. Patient PDF reports were retrieved and their passwords cracked
+5. Metadata and backup files led to exposure of confidential company data
 
-- Perform web reconnaissance and information gathering.
-- Identify website technologies and security mechanisms.
-- Examine the hospital login page.
-- Investigate hidden and accessible PDF files.
-- Extract PDF password hashes.
-- Perform password security testing using the NetworkWalks Password Cracking Tool.
-- Test different wordlists during password recovery.
-- Document the assessment with screenshots and observations.
+## Evidence Index
 
-## Tools Used
+### 1. Reconnaissance
 
-| Tool | Purpose |
+| Screenshot | Description |
 |---|---|
-| Nmap | Network scanning and service discovery |
-| WhatWeb | Web technology fingerprinting |
-| WAFW00F | Web Application Firewall detection |
-| cURL | HTTP requests and response inspection |
-| Browser Developer Tools | Web application and cookie inspection |
-| NetworkWalks Hash Calculator | PDF hash extraction |
-| NetworkWalks Password Cracking Tool | Password recovery and dictionary-based testing |
-| JTR Default Password List | Wordlist used during password testing |
+| `reconnaisance using nmap.png` | Port/service scan of the target using Nmap |
+| `reconnaisance using WAFW00F.png` | WAF fingerprinting using WAFW00F |
+| `Reconnaisance using whatweb.png` | Technology stack fingerprinting using WhatWeb |
 
----
+![Nmap recon](reconnaisance%20using%20nmap.png)
+![WAFW00F recon](reconnaisance%20using%20WAFW00F.png)
+![WhatWeb recon](Reconnaisance%20using%20whatweb.png)
 
-## Assessment Workflow
+### 2. Login Page & Authentication Bypass
 
-### 1. Web Reconnaissance
+| Screenshot | Description |
+|---|---|
+| `medirozahospitallogin.png` | Patient portal login page at `/patient/login.php` |
+| `hiddenpdffiles.png` | Hidden patient report files discovered after bypassing authentication |
 
-Initial reconnaissance was performed to gather information about the target website, identify technologies, and understand its externally visible infrastructure.
+![Login page](medirozahospitallogin.png)
+![Hidden PDF files](hiddenpdffiles.png)
 
-**Tools used:** Nmap, WhatWeb, WAFW00F
+### 3. Patient Report Extraction & Password Cracking
 
-**Evidence:**
+| Screenshot | Description |
+|---|---|
+| `firstpdffilecode.png` | Encrypted PDF (report 1) — raw/hash view before cracking |
+| `data of firstpdf.png` | Decrypted contents of patient report 1 |
+| `2nd pdf password.png` | Cracked password for patient report 2 |
+| `2nd pdf patient report.png` | Decrypted contents of patient report 2 |
+| `3rd pdf password.png` | Cracked password for patient report 3 |
+| `3rd pdf patient report.png` | Decrypted contents of patient report 3 |
 
-- `reconnaissance using nmap.png`
-- `Reconnaissance using whatweb.png`
-- `reconnaissance using WAFW00F.png`
+![First PDF code](firstpdffilecode.png)
+![First PDF data](data%20of%20firstpdf.png)
+![2nd PDF password](2nd%20pdf%20password.png)
+![2nd PDF report](2nd%20pdf%20patient%20report.png)
+![3rd PDF password](3rd%20pdf%20password.png)
+![3rd PDF report](3rd%20pdf%20patient%20report.png)
 
-### 2. Login Page Assessment
+## Findings Summary
 
-The hospital login interface was examined to observe the authentication page and its accessible functionality.
+| # | Vulnerability | Location | Risk |
+|---|---|---|---|
+| 1 | Username enumeration via inconsistent login error messages | `/patient/login.php` | Medium |
+| 2 | SQL injection enabling authentication bypass | `/patient/login.php` | Critical |
+| 3 | Encrypted patient PDF reports accessible post-bypass | `/patient/reports/` | High |
+| 4 | Weak PDF passwords, crackable via wordlist attack | `patient_report_*.pdf` | High |
+| 5 | Sensitive metadata embedded in patient-facing PDF files | `patient_report_3.pdf` | Medium |
+| 6 | Forgotten backup directory with directory listing enabled | `/old/` | Critical |
+| 7 | Confidential staff/shareholder data in plaintext SQL backup | `/old/mediroza_db_backup_2019.sql` | Critical |
 
-**Evidence:**
-
-- `medirozahospitallogin.png`
-
-### 3. Hidden PDF File Discovery
-
-Testing was conducted to investigate accessible and potentially hidden PDF resources on the web application.
-
-**Evidence:**
-
-- `hiddenpdffiles.png`
-
-### 4. PDF Hash Extraction
-
-Password-protected PDF files were examined, and their hashes were extracted for password security testing.
-
-**Evidence:**
-
-- `firstpdffilecode.png`
-- `data of firstpdf.png`
-
-### 5. Password Security Testing
-
-The extracted PDF hashes were tested using the NetworkWalks Password Cracking Tool. Password recovery attempts involved testing a built-in wordlist and subsequently using an external wordlist.
-
-**Evidence:**
-
-- `2nd pdf password.png`
-- `2nd pdf patient report.png`
-- `3rd pdf password.png`
-- `3rd pdf patient report.png`
-
-The exercise demonstrated the importance of password strength and wordlist selection during dictionary-based password testing.
-
----
-
-## Repository Structure
-
-```text
-Mediroza-Hospital-Pentesting/
-│
-├── 2nd pdf password.png
-├── 2nd pdf patient report.png
-├── 3rd pdf password.png
-├── 3rd pdf patient report.png
-├── Reconnaissance using whatweb.png
-├── data of firstpdf.png
-├── firstpdffilecode.png
-├── hiddenpdffiles.png
-├── medirozahospitallogin.png
-├── reconnaissance using WAFW00F.png
-├── reconnaissance using nmap.png
-└── README.md
-```
-
----
-
-## Findings & Observations
-
-The assessment covered the following areas:
-
-- Website reconnaissance and technology fingerprinting
-- Network and service discovery
-- Login interface examination
-- Hidden PDF resource discovery
-- PDF hash extraction
-- Password security testing
-- Wordlist-based password recovery
-- Document accessibility and security observations
-
-The screenshots included in this repository provide supporting evidence of the assessment activities.
-
----
-
-## Learning Outcomes
-
-Through this practical assessment, I gained hands-on experience in:
-
-- Understanding web reconnaissance methodologies
-- Using Nmap for network discovery
-- Identifying website technologies using WhatWeb
-- Detecting web application firewalls using WAFW00F
-- Investigating accessible web resources
-- Understanding PDF password hashes
-- Performing dictionary-based password security testing
-- Comparing wordlist effectiveness
-- Understanding the importance of strong passwords and document protection
-
----
+A full write-up of each finding, impact, and remediation guidance is available in the accompanying pentest report document.
 
 ## Disclaimer
 
-This project is intended strictly for educational purposes and cybersecurity training. Security testing should only be performed on systems for which explicit authorization has been granted. The techniques documented here should be used responsibly and within the permitted scope of testing.
-
----
-
-**Author:** Abhishek Jain  
-**Training:** NetworkWalks Cybersecurity  
-**Domain:** Cybersecurity | Web Application Security | Penetration Testing
+This repository and its contents document a training exercise performed in an authorized lab environment as part of the NetworkWalks penetration testing program. These techniques must never be applied to any system without explicit written permission from its owner.
