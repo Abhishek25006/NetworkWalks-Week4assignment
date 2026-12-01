@@ -3,28 +3,29 @@
 ## Web Application Security Assessment
 
 **Project:** Mediroza Hospital Security Assessment  
-**Focus:** Web Reconnaissance, Information Gathering, Hidden File Discovery, and Password Security Testing  
+**Focus:** Web Reconnaissance, Information Gathering, Hidden PDF Discovery & Password Security Testing  
 **Target:** Mediroza Hospital Web Application  
-**Assessment Type:** Educational Security Testing  
-**Training:** NetworkWalks
+**Training:** NetworkWalks Cybersecurity  
+**Assessment Type:** Educational Security Testing
 
 ---
 
 ## Overview
 
-This repository documents the penetration testing activities performed during a security assessment of the Mediroza Hospital web application. The assessment focuses on reconnaissance, identifying exposed resources, examining web application behavior, and analyzing password-protected PDF files.
+This repository documents a web security assessment of the Mediroza Hospital website. The assessment involved reconnaissance, website technology identification, login-page examination, hidden PDF discovery, and password security testing on PDF documents using the NetworkWalks Password Cracking Tool.
 
-The objective is to understand the application's publicly accessible attack surface and document potential security weaknesses discovered during testing.
+The project demonstrates practical cybersecurity skills related to web reconnaissance, information gathering, document security, and password recovery.
 
 ## Objectives
 
 - Perform web reconnaissance and information gathering.
-- Identify technologies and services associated with the target.
-- Analyze web application accessibility and login functionality.
-- Investigate potentially exposed or hidden PDF files.
-- Examine password-protected documents.
+- Identify website technologies and security mechanisms.
+- Examine the hospital login page.
+- Investigate hidden and accessible PDF files.
+- Extract PDF password hashes.
 - Perform password security testing using the NetworkWalks Password Cracking Tool.
-- Document observations and screenshots from the assessment.
+- Test different wordlists during password recovery.
+- Document the assessment with screenshots and observations.
 
 ## Tools Used
 
@@ -35,85 +36,126 @@ The objective is to understand the application's publicly accessible attack surf
 | WAFW00F | Web Application Firewall detection |
 | cURL | HTTP requests and response inspection |
 | Browser Developer Tools | Web application and cookie inspection |
-| NetworkWalks Password Cracking Tool | Password security testing and password-protected PDF assessment |
+| NetworkWalks Hash Calculator | PDF hash extraction |
+| NetworkWalks Password Cracking Tool | Password recovery and dictionary-based testing |
+| JTR Default Password List | Wordlist used during password testing |
+
+---
 
 ## Assessment Workflow
 
 ### 1. Web Reconnaissance
 
-Initial reconnaissance was performed to gather information about the target website, its technologies, and publicly accessible resources.
+Initial reconnaissance was performed to gather information about the target website, identify technologies, and understand its externally visible infrastructure.
+
+**Tools used:** Nmap, WhatWeb, WAFW00F
 
 **Evidence:**
+
 - `reconnaissance using nmap.png`
 - `Reconnaissance using whatweb.png`
 - `reconnaissance using WAFW00F.png`
 
 ### 2. Login Page Assessment
 
-The hospital web application's login interface was examined to understand its authentication functionality and identify areas requiring further security review.
+The hospital login interface was examined to observe the authentication page and its accessible functionality.
 
 **Evidence:**
+
 - `medirozahospitallogin.png`
 
-### 3. Hidden File Discovery
+### 3. Hidden PDF File Discovery
 
-Testing was conducted to investigate accessible resources and potentially exposed PDF files.
+Testing was conducted to investigate accessible and potentially hidden PDF resources on the web application.
 
 **Evidence:**
+
 - `hiddenpdffiles.png`
 
-### 4. PDF Password Security Testing
+### 4. PDF Hash Extraction
 
-Password-protected PDF documents were examined as part of the assessment. Password security testing was conducted using the **NetworkWalks Password Cracking Tool** to assess the password protection of the discovered documents.
+Password-protected PDF files were examined, and their hashes were extracted for password security testing.
 
 **Evidence:**
-- `firstpdfcode.png`
+
+- `firstpdffilecode.png`
 - `data of firstpdf.png`
+
+### 5. Password Security Testing
+
+The extracted PDF hashes were tested using the NetworkWalks Password Cracking Tool. Password recovery attempts involved testing a built-in wordlist and subsequently using an external wordlist.
+
+**Evidence:**
+
 - `2nd pdf password.png`
 - `2nd pdf patient report.png`
 - `3rd pdf password.png`
 - `3rd pdf patient report.png`
 
-The objective of this phase was to examine PDF password protection, evaluate password strength, and understand document security.
+The exercise demonstrated the importance of password strength and wordlist selection during dictionary-based password testing.
+
+---
 
 ## Repository Structure
 
 ```text
 Mediroza-Hospital-Pentesting/
 │
-├── medirozahospitallogin.png
-├── hiddenpdffiles.png
-├── reconnaissance using nmap.png
-├── reconnaissance using WAFW00F.png
-├── Reconnaissance using whatweb.png
-├── firstpdfcode.png
-├── data of firstpdf.png
 ├── 2nd pdf password.png
 ├── 2nd pdf patient report.png
 ├── 3rd pdf password.png
 ├── 3rd pdf patient report.png
+├── Reconnaissance using whatweb.png
+├── data of firstpdf.png
+├── firstpdffilecode.png
+├── hiddenpdffiles.png
+├── medirozahospitallogin.png
+├── reconnaissance using WAFW00F.png
+├── reconnaissance using nmap.png
 └── README.md
 ```
+
+---
 
 ## Findings & Observations
 
 The assessment covered the following areas:
 
-- Web reconnaissance and technology fingerprinting
+- Website reconnaissance and technology fingerprinting
 - Network and service discovery
-- Login page examination
-- Hidden PDF resource investigation
-- PDF password security testing
-- Document exposure and access-control review
+- Login interface examination
+- Hidden PDF resource discovery
+- PDF hash extraction
+- Password security testing
+- Wordlist-based password recovery
+- Document accessibility and security observations
 
-Detailed observations and testing evidence are documented through the screenshots included in this repository.
+The screenshots included in this repository provide supporting evidence of the assessment activities.
+
+---
+
+## Learning Outcomes
+
+Through this practical assessment, I gained hands-on experience in:
+
+- Understanding web reconnaissance methodologies
+- Using Nmap for network discovery
+- Identifying website technologies using WhatWeb
+- Detecting web application firewalls using WAFW00F
+- Investigating accessible web resources
+- Understanding PDF password hashes
+- Performing dictionary-based password security testing
+- Comparing wordlist effectiveness
+- Understanding the importance of strong passwords and document protection
+
+---
 
 ## Disclaimer
 
-This project is intended for educational purposes and cybersecurity learning. Security testing should only be conducted on systems for which explicit authorization has been granted. No testing should be performed against systems outside the defined scope of authorization.
+This project is intended strictly for educational purposes and cybersecurity training. Security testing should only be performed on systems for which explicit authorization has been granted. The techniques documented here should be used responsibly and within the permitted scope of testing.
 
 ---
 
 **Author:** Abhishek Jain  
-**Training:** NetworkWalks  
+**Training:** NetworkWalks Cybersecurity  
 **Domain:** Cybersecurity | Web Application Security | Penetration Testing
